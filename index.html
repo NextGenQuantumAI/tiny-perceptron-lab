@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiny Perceptron Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Tiny Perceptron Lab</h1>
+        <p class="subtitle">Click on the plot to add points, then train a linear classifier.</p>
+      </header>
+
+      <section class="layout">
+        <div class="canvas-card">
+          <canvas id="plot" width="480" height="480" aria-label="2D perceptron plot"></canvas>
+          <div class="legend">
+            <span><i class="dot pos"></i>Class A (+1)</span>
+            <span><i class="dot neg"></i>Class B (-1)</span>
+            <span><i class="line-swatch"></i>Decision boundary</span>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="group">
+            <label>Active class when clicking</label>
+            <div class="row">
+              <button id="classPos" class="btn active" type="button">+1 (Blue)</button>
+              <button id="classNeg" class="btn" type="button">-1 (Coral)</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <label>Presets</label>
+            <div class="grid-4">
+              <button class="btn preset" data-preset="and" type="button">AND</button>
+              <button class="btn preset" data-preset="or" type="button">OR</button>
+              <button class="btn preset" data-preset="nand" type="button">NAND</button>
+              <button class="btn preset" data-preset="xor" type="button">XOR</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <label for="lr">Learning rate: <strong id="lrVal">0.10</strong></label>
+            <input id="lr" type="range" min="0.02" max="0.5" step="0.02" value="0.1" />
+          </div>
+
+          <div class="group row">
+            <button id="stepBtn" class="btn" type="button">Step</button>
+            <button id="trainBtn" class="btn primary" type="button">Auto Train</button>
+            <button id="resetBtn" class="btn" type="button">Reset Weights</button>
+          </div>
+
+          <div class="group">
+            <button id="clearBtn" class="btn full" type="button">Clear Points</button>
+          </div>
+
+          <dl class="stats">
+            <div><dt>Epoch</dt><dd id="epochVal">0</dd></div>
+            <div><dt>Accuracy</dt><dd id="accVal">0%</dd></div>
+            <div><dt>w1</dt><dd id="w1Val">0.00</dd></div>
+            <div><dt>w2</dt><dd id="w2Val">0.00</dd></div>
+            <div><dt>b</dt><dd id="bVal">0.00</dd></div>
+            <div><dt>Status</dt><dd id="statusVal">Ready</dd></div>
+          </dl>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
